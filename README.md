@@ -1,55 +1,91 @@
-# News App for Android
-A simple news app that uses [NewsApi](https://newsapi.org/) to fetch the latest breaking news and news w.r.t the topic searched by the user. This app was created with the aim to learn the modern android development practices.
-<br><br>
-<b>Features :</b>
-* User can view the latest breaking news
-* Search news related to any topic
-* Save your favourite news articles so that it can viewed offline later
-* Text summarizer to summarize any text (Offline)
-* Save, edit summarized texts
-* Pagination to only load additional articles if necessary
-* Swipe feature to delete saved summaries/articles.
-* No internet checking to prevent app crash and alert user about the same
+📰 News App for Android
 
-<br><br>
-<b>Some optimizations performed :</b>
-* Implementing recycler view adapters with DiffUtil : <br>
-Normally we pass the list to the Adapter class and then whenever we want to update the list of an adapter we do something like adapter.items = newlist, and then call
-adapter.notifyDatasetChanged(), but this is really inefficient as when we call notifyDatasetChanged() the recycler view will always update all of it's items, i.e. even the items that didn't change.
-To solve this problem we use DiffUtil as it calculates the difference between two lists and enables us to only update those items that is different, and another advantage is that this happens in the background without blocking our UI/Main thread.
+This is a News Application built with Kotlin that fetches the latest breaking news and topic-based articles using NewsAPI.org
+.
+I created this project as part of my journey to learn modern Android development practices like MVVM, Retrofit, Coroutines, and Room.
 
-* Placing onClickListener for recycler view items inside view holder class(Considered as best practise) instead of onBindViewHolder() to avoid unnecessary attaching of onClickListener on the views that are recycled by the recyler view.
+✨ Features
 
-<br>
-<b>Architecture : </b><br>
-This app uses the MVVM(Model-View-ViewModel) architecture, and therefore has a unidirectional data flow so that it's easily scalable, flexible, improves testability, separation of concern etc. <br>
-<img height="800" src="https://github.com/Amal4m41/News-App/blob/master/screenshots/mvvvm.png"> &nbsp;
+View latest breaking news in real time
+
+Search news articles by keyword/topic
+
+Save favourite articles for offline reading
+
+Built-in Text Summarizer to condense articles offline
+
+Edit and manage saved summaries
+
+Pagination for smooth scrolling & efficient loading
+
+Swipe to delete saved articles/summaries
+
+Network check to alert the user if no internet is available
+
+⚙️ Tech Stack
+
+Kotlin – primary language
+
+MVVM Architecture – clean and scalable structure
+
+Retrofit – API calls
+
+Room Database – offline saving & bookmarks
+
+Coroutines & LiveData – background operations
+
+RecyclerView + DiffUtil – efficient list rendering
+
+Glide – image loading
+
+📸 Screenshots
+Breaking News	Search	Saved Articles
+<img height="400" src="https://github.com/Amal4m41/News-App/blob/master/screenshots/breakingNews.jpg"/>	<img height="400" src="https://github.com/Amal4m41/News-App/blob/master/screenshots/searchNews.jpg"/>	<img height="400" src="https://github.com/Amal4m41/News-App/blob/master/screenshots/savedNews.jpg"/>
+
+More Screens & Features
+
+Article View
+
+Text Summarizer
+
+Saved Summaries
+
+Edit Summaries
+
+(GIF demos are also included in the repo.)
+
+🚀 Setup Instructions
+
+Clone this repo:
+
+git clone https://github.com/aasthavastani/News-App.git
+cd News-App
 
 
-<br><br>
-<b>Screenshots :</b><br><br>
-<img height="500" src="https://github.com/Amal4m41/News-App/blob/master/screenshots/breakingNews.jpg"> &nbsp;
-<img height="500" src="https://github.com/Amal4m41/News-App/blob/master/screenshots/searchNews.jpg"> &nbsp;
-<img height="500" src="https://github.com/Amal4m41/News-App/blob/master/screenshots/savedNews.jpg"> &nbsp;
-<img height="500" src="https://github.com/Amal4m41/News-App/blob/master/screenshots/more.jpg"> &nbsp;
-<img height="500" src="https://github.com/Amal4m41/News-App/blob/master/screenshots/articleScreen.jpg"> &nbsp;
-<img height="500" src="https://github.com/Amal4m41/News-App/blob/master/screenshots/textSummarizer.jpg"> &nbsp;
-<img height="500" src="https://github.com/Amal4m41/News-App/blob/master/screenshots/savedSummary.jpg"> &nbsp;
-<img height="500" src="https://github.com/Amal4m41/News-App/blob/master/screenshots/summary.jpg"> &nbsp;
-<img height="500" src="https://github.com/Amal4m41/News-App/blob/master/screenshots/editSummary.jpg"> &nbsp;
+Get your free API key from NewsAPI.org
+.
 
-<br>
-Searching and saving/deleting articles : <br><br>
-<img height="500" src="https://github.com/Amal4m41/News-App/blob/master/screenshots/searchNewsAndSaved.gif"> <br>
+Add it in Constants.kt (or api.properties depending on setup):
 
-Text summarization and saving/editing/deleting summaries : <br> <br>
-<img height="500" src="https://github.com/Amal4m41/News-App/blob/master/screenshots/textSummarization.gif"> <br>
+const val API_KEY = "your_api_key_here"
 
-<b>Credits : </b><br>
-* [Text2Summary](https://github.com/shubham0204/Text2Summary-Android) library that was used for text summarization.
-* Udemy and Philip Lackner android courses for teaching me advanced Android programming using Kotlin.
 
-![#c5f015](https://via.placeholder.com/15/c5f015/000000?text=+)<b> TODO :</b><br>
-* Add feature to scrap text data from various web articles so that it can be directly summarized with a click. 
-* Update UI (May update the current UI/Views in future with Composables)
+Open in Android Studio → Build → Run.
+
+🔮 Future Enhancements
+
+Add web scraping for direct text summarization from articles
+
+Dark mode UI
+
+Possible migration to Jetpack Compose in the future
+
+👩‍💻 Author
+
+Aastha Vastani
+
+GitHub: @aasthavastani
+
+- LinkedIn: [Aastha Vastani](https://www.linkedin.com/in/aastha-vastani-a51669251)
+
 
